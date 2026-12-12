@@ -240,8 +240,8 @@ async function publicPage(req, res, path, slug) {
 
 const server = createServer({ requestTimeout: 10000, headersTimeout: 10000 }, async (req, res) => {
   try {
-    // Match raw origin-form paths exactly. Queries, encoded paths and trailing slashes are not routes.
-    const path = req.url;
+    // Ignore tracking queries without decoding or normalizing the raw path.
+    const path = req.url?.split("?", 1)[0];
     const slug = path?.startsWith(`${INDEX}/`) ? path.slice(INDEX.length + 1) : undefined;
     if (path !== WEBHOOK && path !== INDEX && path !== SITEMAP && !validSlug(slug)) {
       return json(req, res, 404, { ok: false, error: 'Not found' });
