@@ -1,8 +1,8 @@
 # Nick the Bin — static site + self-hosted GoAccess traffic dashboard.
 FROM nginx:alpine
 
-# GoAccess (log analytics) + htpasswd (for the goaccess dashboard basic-auth)
-RUN apk add --no-cache goaccess apache2-utils
+# GoAccess, htpasswd, and Alpine's Node LTS package for the isolated answers adapter.
+RUN apk add --no-cache goaccess apache2-utils nodejs
 
 RUN rm -rf /usr/share/nginx/html/*
 COPY index.html 404.html /usr/share/nginx/html/
@@ -15,6 +15,7 @@ COPY pt/ /usr/share/nginx/html/pt/
 COPY og.png robots.txt sitemap.xml /usr/share/nginx/html/
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY entrypoint.sh /entrypoint.sh
+COPY autoseo/server.mjs /opt/autoseo/server.mjs
 
 # basic-auth for /goaccess — override by setting build arg STATS_PASS in Coolify
 ARG STATS_USER=admin

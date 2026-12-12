@@ -36,3 +36,4 @@ Allow: /
 Disallow: /stats
 
 Sitemap: https://nickthebin.com/sitemap.xml
+Sitemap: https://nickthebin.com/sitemaps/answers.xml
