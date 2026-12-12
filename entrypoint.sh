@@ -18,4 +18,7 @@ fi
   done
 ) &
 
+# This listener is loopback-only; nginx exposes only the four adapter routes.
+node /opt/autoseo/server.mjs &
+
 exec nginx -g 'daemon off;'
