@@ -1,8 +1,8 @@
 # Nick the Bin — static site + self-hosted GoAccess traffic dashboard.
 FROM nginx:alpine
 
-# GoAccess, htpasswd, and Alpine's Node LTS package for the isolated answers adapter.
-RUN apk add --no-cache goaccess apache2-utils nodejs
+# GoAccess and Alpine's Node LTS package for the isolated answers adapter.
+RUN apk add --no-cache goaccess nodejs
 
 RUN rm -rf /usr/share/nginx/html/*
 COPY index.html 404.html /usr/share/nginx/html/
@@ -17,12 +17,8 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY entrypoint.sh /entrypoint.sh
 COPY autoseo/server.mjs /opt/autoseo/server.mjs
 
-# basic-auth for /goaccess — override by setting build arg STATS_PASS in Coolify
-ARG STATS_USER=admin
-ARG STATS_PASS=binstats2026
 RUN chmod +x /entrypoint.sh \
- && mkdir -p /usr/share/nginx/html/goaccess /data \
- && htpasswd -bc /etc/nginx/.htpasswd "$STATS_USER" "$STATS_PASS"
+ && mkdir -p /usr/share/nginx/html/goaccess /data
 
 # persistent storage for the access log (Coolify keeps this across redeploys)
 VOLUME /data
