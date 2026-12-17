@@ -53,6 +53,7 @@ function page({ title, description = '', path = INDEX, content, noindex = false,
 <link rel="canonical" href="${escape(canonical)}">
 <meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}">
 <meta property="og:url" content="${escape(canonical)}">
+${noindex ? '' : '<script defer src="/stats/script.js" data-website-id="4c3de8a5-2de5-4785-9bb7-fc530beb05fa" data-host-url="/stats" data-domains="nickthebin.com"></script>'}
 ${schema ? `<script type="application/ld+json">${jsonLD(schema)}</script>` : ''}
 <style>body{max-width:48rem;margin:0 auto;padding:2rem 1rem;background:#0b0b0f;color:#d7dde3;font:1rem/1.65 system-ui,sans-serif}a{color:#a7d6ff}nav,footer{margin:1rem 0}h1,h2{line-height:1.2}img,video{max-width:100%;height:auto}pre{overflow:auto}article{overflow-wrap:anywhere}li{margin:1rem 0}</style>
 </head><body><nav aria-label="Main"><a href="/">Play Nick the Bin</a> · <a href="${INDEX}">Answers</a></nav>
